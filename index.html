@@ -495,8 +495,8 @@
 
   <!-- КОНВЕРТ НА ВХОДЕ -->
   <div class="video-overlay" id="video-overlay">
-    <video id="envelope-video" playsinline muted preload="auto">
-      <source src="4172012_1080p_20261004185959.mp4#t=0.001" type="video/mp4">
+    <video id="envelope-video" autoplay playsinline muted preload="auto">
+      <source src="4172012_1080p_20261004185959.mp4" type="video/mp4">
     </video>
     <div class="tap-hint" id="tap-hint" aria-hidden="true">
       <span class="tap-hint-ring"></span>
@@ -818,8 +818,16 @@
   document.addEventListener("DOMContentLoaded", function() {
     const bgVideo = document.getElementById('bg-video');
     const envVideo = document.getElementById('envelope-video');
-    if (bgVideo) { bgVideo.volume = 0; bgVideo.muted = true; }
-    if (envVideo) { envVideo.volume = 0; envVideo.muted = true; }
+    if (bgVideo) {
+      bgVideo.volume = 0;
+      bgVideo.muted = true;
+      bgVideo.load();
+    }
+    if (envVideo) {
+      envVideo.volume = 0;
+      envVideo.muted = true;
+      envVideo.load();
+    }
   });
 
   function initCountdown() {
