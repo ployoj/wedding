@@ -28,6 +28,8 @@
     --charcoal:#221d1b;
     --beige:#e8ddc9;
     --beige-soft:#f2ead9;
+    --accent:#9bb2c8; /* Пастельно-голубой акцент */
+    --accent-line: rgba(155, 178, 200, 0.4);
     --line: rgba(232,221,201,0.18);
   }
   *{box-sizing:border-box;}
@@ -126,7 +128,7 @@
   }
   .hero-photo-container { margin-bottom: 30px; opacity: 0; width: 100%; max-width: 380px; }
   .hero-photo { width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: block; }
-  .hero::before{ content:""; position:absolute; top:40%; left:50%; width:1px; height:0; background:#8f3240; } 
+  .hero::before{ content:""; position:absolute; top:40%; left:50%; width:1px; height:0; background:var(--accent); } 
   
   .hero-active::before { animation: growLine 1.6s ease forwards 0.2s; }
   .hero-active .hero-photo-container { animation: fadeUp 1s ease forwards 0.1s; } 
@@ -135,7 +137,7 @@
   
   @keyframes growLine{ to{ height:120px; top:calc(40% - 60px);} } 
   .hero-names{ font-size:clamp(48px,11vw,96px); letter-spacing:1px; margin:0 0 24px; opacity:0; }
-  .hero-amp{ display:block; font-style:italic; color:#8f3240; font-size:0.6em; margin:6px 0; font-weight:400; }
+  .hero-amp{ display:block; font-style:italic; color:var(--accent); font-size:0.6em; margin:6px 0; font-weight:400; }
   
   .hero-countdown-block { opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
   .countdown-container { display: flex; gap: clamp(12px, 4vw, 24px); justify-content: center; }
@@ -150,14 +152,14 @@
   
   .wedding-date-large { 
     font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500;
-    font-size: clamp(28px, 6vw, 36px); color: #8f3240; letter-spacing: 2px; margin-top: 10px; 
+    font-size: clamp(28px, 6vw, 36px); color: var(--accent); letter-spacing: 2px; margin-top: 10px; 
   }
   
   @keyframes fadeIn{ to{opacity:1;} }
   @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
 
   .section{ padding: 80px 28px; }
-  .eyebrow{ font-size:12px; letter-spacing:3px; color:#8f3240; margin-bottom:18px; }
+  .eyebrow{ font-size:12px; letter-spacing:3px; color:var(--accent); margin-bottom:18px; }
   .section h2{ font-size:clamp(32px,5vw,46px); margin-bottom:20px; }
   .section p{ color:#cfc4ac; font-size:18px; max-width:60ch; }
 
@@ -165,7 +167,7 @@
   .timeline { position: relative; max-width: 600px; margin: 40px auto 0; }
   .timeline::before {
     content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
-    transform: translateX(-50%); width: 1px; background: rgba(143, 50, 64, 0.4);
+    transform: translateX(-50%); width: 1px; background: var(--accent-line);
   }
   .timeline-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 55px; position: relative; }
   .timeline-item:last-child { margin-bottom: 0; }
@@ -178,12 +180,12 @@
   .timeline-icon {
     position: absolute; left: 50%; transform: translateX(-50%);
     width: 44px; height: 44px; background: rgba(36, 5, 10, 1);
-    border: 1px solid #8f3240; border-radius: 50%;
+    border: 1px solid var(--accent); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     color: var(--beige-soft); z-index: 2; 
   }
   .timeline-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.2; fill: none; }
-  .time-val { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 34px; color: #8f3240; line-height: 1; }
+  .time-val { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 34px; color: var(--accent); line-height: 1; }
   .text-title { font-family: 'Ametist', sans-serif; font-weight: 400; font-size: 18px; color: var(--beige-soft); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
   .text-desc { font-size: 15px; color: #8a7f6e; line-height: 1.5; }
 
@@ -225,7 +227,7 @@
   .route-btn {
     display: inline-block;
     background: rgba(20, 17, 16, 0.5);
-    border: 1px solid #8f3240;
+    border: 1px solid var(--accent);
     color: var(--beige-soft);
     padding: 12px 30px;
     font-family: 'Ametist', sans-serif;
@@ -239,15 +241,17 @@
     margin: 0 auto;
   }
   .route-btn:hover {
-    background: #8f3240;
-    color: var(--beige-soft);
+    background: var(--accent);
+    color: var(--black);
+    text-shadow: none;
   }
 
   /* --- КРУГЛЫЕ ЦВЕТА ДРЕСС-КОДА --- */
   .palette { 
     display: flex; 
     justify-content: center;
-    gap: 20px; 
+    flex-wrap: wrap;
+    gap: 18px; 
     margin-bottom: 40px; 
   }
   .color-circle {
@@ -318,11 +322,12 @@
     align-items: center;
     justify-content: center;
     font-size: 18px;
-    transition: background 0.3s;
+    transition: background 0.3s, color 0.3s;
     z-index: 5;
   }
   .carousel-btn:hover {
-    background: #8f3240;
+    background: var(--accent);
+    color: var(--black);
   }
   .carousel-prev { left: 10px; }
   .carousel-next { right: 10px; }
@@ -342,7 +347,7 @@
     transition: background 0.3s;
   }
   .carousel-dot.active {
-    background: #8f3240;
+    background: var(--accent);
   }
 
   .dress-note{ margin-top:30px; font-size:16px; color:#8a7f6e; text-align: center; max-width: 50ch; margin-left: auto; margin-right: auto; }
@@ -373,7 +378,7 @@
     margin-top: 8px;
     font-family: 'Playfair Display', serif;
     font-size: 20px;
-    color: #8f3240;
+    color: var(--accent);
     text-decoration: none;
     letter-spacing: 1px;
     transition: opacity 0.3s;
@@ -391,11 +396,11 @@
     border:none; border-bottom:1px solid var(--line); color:var(--beige-soft); 
     font-family:'Ametist', sans-serif; font-size:18px; padding:12px 8px; outline:none; transition:border-color 0.3s ease; 
   }
-  input:focus, select:focus{ border-color:#8f3240; }
+  input:focus, select:focus{ border-color:var(--accent); }
   select option{ background:var(--charcoal); color:var(--beige-soft); }
   
-  .submit-btn{ margin-top:10px; align-self:flex-start; background: rgba(20, 17, 16, 0.4); border:1px solid #8f3240; color:var(--beige-soft); padding:14px 34px; font-family:'Ametist', sans-serif; letter-spacing:2px; font-size:16px; cursor:pointer; transition:background 0.35s ease, color 0.35s ease; border-radius: 4px; }
-  .submit-btn:hover{ background:#8f3240; color:var(--beige-soft); }
+  .submit-btn{ margin-top:10px; align-self:flex-start; background: rgba(20, 17, 16, 0.4); border:1px solid var(--accent); color:var(--beige-soft); padding:14px 34px; font-family:'Ametist', sans-serif; letter-spacing:2px; font-size:16px; cursor:pointer; transition:background 0.35s ease, color 0.35s ease; border-radius: 4px; }
+  .submit-btn:hover{ background:var(--accent); color:var(--black); text-shadow: none; }
   .form-status{ font-size:16px; color:#8a7f6e; min-height:20px; }
   
   footer{ text-align:center; padding:50px 20px; font-family:'Isadora Cyr', serif; font-style:italic; color:#6f6559; font-size:20px; }
@@ -516,11 +521,13 @@
     <div class="eyebrow reveal">ДРЕСС-КОД</div>
     <h2 class="reveal">Оттенки вечера</h2>
     
+    <!-- Палитра с картинки: Бордовый, Пыльно-голубой, Темно-синий, Черный, Стальной серый -->
     <div class="palette reveal">
-      <div class="color-circle" style="background: #4A1525;" title="Бордовый"></div>
-      <div class="color-circle" style="background: #141212;" title="Черный"></div>
-      <div class="color-circle" style="background: #5B6B47;" title="Оливковый"></div>
-      <div class="color-circle" style="background: #4A332B;" title="Шоколадный"></div>
+      <div class="color-circle" style="background: #5b141e;" title="Бордовый"></div>
+      <div class="color-circle" style="background: #9bb2c8;" title="Пыльно-голубой"></div>
+      <div class="color-circle" style="background: #1d293e;" title="Темно-синий"></div>
+      <div class="color-circle" style="background: #151515;" title="Черный"></div>
+      <div class="color-circle" style="background: #747b81;" title="Стальной серый"></div>
     </div>
 
     <!-- 1. ЖЕНСКИЕ ОБРАЗЫ (5 фото) -->
@@ -652,30 +659,60 @@
   <footer>Ждём встречи с вами</footer>
 
 <script>
-  // Инициализация всех независимых каруселей (стрелки + точки + свайп)
+  // Бесшовная бесконечная карусель (стрелки + точки + свайп)
   document.querySelectorAll('.carousel-wrapper').forEach((wrapper) => {
     const container = wrapper.querySelector('.carousel-container');
     const track = wrapper.querySelector('.carousel-track');
-    const slides = wrapper.querySelectorAll('.carousel-slide');
+    const originalSlides = Array.from(wrapper.querySelectorAll('.carousel-slide'));
     const prevBtn = wrapper.querySelector('.carousel-prev');
     const nextBtn = wrapper.querySelector('.carousel-next');
     const dots = wrapper.querySelectorAll('.carousel-dot');
 
-    let slideIndex = 0;
-    const totalSlides = slides.length;
+    const totalSlides = originalSlides.length;
+    if (totalSlides < 2) return;
 
-    function showSlide(index) {
-      if (index >= totalSlides) slideIndex = 0;
-      else if (index < 0) slideIndex = totalSlides - 1;
-      else slideIndex = index;
+    // Клонируем последний слайд в начало и первый в конец для бесконечного цикла
+    const firstClone = originalSlides[0].cloneNode(true);
+    const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
+    track.appendChild(firstClone);
+    track.insertBefore(lastClone, originalSlides[0]);
 
-      track.style.transform = `translateX(-${slideIndex * 100}%)`;
-      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === slideIndex));
+    let slideIndex = 1; // Начинаем с реального первого слайда
+    let isTransitioning = false;
+
+    track.style.transition = 'none';
+    track.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+    function updateDots() {
+      const realIndex = (slideIndex - 1 + totalSlides) % totalSlides;
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === realIndex));
     }
 
-    prevBtn.addEventListener('click', () => showSlide(slideIndex - 1));
-    nextBtn.addEventListener('click', () => showSlide(slideIndex + 1));
-    dots.forEach((dot, idx) => dot.addEventListener('click', () => showSlide(idx)));
+    function goToSlide(newIndex) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      slideIndex = newIndex;
+      track.style.transition = 'transform 0.4s ease-out';
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      updateDots();
+    }
+
+    track.addEventListener('transitionend', () => {
+      if (slideIndex === 0) {
+        track.style.transition = 'none';
+        slideIndex = totalSlides;
+        track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      } else if (slideIndex === totalSlides + 1) {
+        track.style.transition = 'none';
+        slideIndex = 1;
+        track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      }
+      isTransitioning = false;
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(slideIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(slideIndex + 1));
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx + 1)));
 
     let startX = 0;
     let isDragging = false;
@@ -689,7 +726,7 @@
       if (!isDragging) return;
       const diff = startX - e.touches[0].clientX;
       if (Math.abs(diff) > 40) {
-        showSlide(diff > 0 ? slideIndex + 1 : slideIndex - 1);
+        goToSlide(diff > 0 ? slideIndex + 1 : slideIndex - 1);
         isDragging = false;
       }
     }, { passive: true });
@@ -705,7 +742,7 @@
       if (!isDragging) return;
       const diff = startX - e.clientX;
       if (Math.abs(diff) > 40) {
-        showSlide(diff > 0 ? slideIndex + 1 : slideIndex - 1);
+        goToSlide(diff > 0 ? slideIndex + 1 : slideIndex - 1);
       }
       isDragging = false;
     });
