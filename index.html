@@ -28,7 +28,7 @@
     --charcoal:#221d1b;
     --beige:#e8ddc9;
     --beige-soft:#f2ead9;
-    --accent:#9bb2c8; /* Пастельно-голубой акцент */
+    --accent:#9bb2c8;
     --accent-line: rgba(155, 178, 200, 0.4);
     --line: rgba(232,221,201,0.18);
   }
@@ -64,11 +64,10 @@
   
   .site-background video {
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    min-width: 100%; min-height: 100%;
-    width: auto; height: auto;
-    object-fit: cover; 
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
 
   .content-block, .video-overlay, audio, footer {
@@ -521,7 +520,6 @@
     <div class="eyebrow reveal">ДРЕСС-КОД</div>
     <h2 class="reveal">Оттенки вечера</h2>
     
-    <!-- Палитра с картинки: Бордовый, Пыльно-голубой, Темно-синий, Черный, Стальной серый -->
     <div class="palette reveal">
       <div class="color-circle" style="background: #5b141e;" title="Бордовый"></div>
       <div class="color-circle" style="background: #9bb2c8;" title="Пыльно-голубой"></div>
@@ -671,13 +669,12 @@
     const totalSlides = originalSlides.length;
     if (totalSlides < 2) return;
 
-    // Клонируем последний слайд в начало и первый в конец для бесконечного цикла
     const firstClone = originalSlides[0].cloneNode(true);
     const lastClone = originalSlides[totalSlides - 1].cloneNode(true);
     track.appendChild(firstClone);
     track.insertBefore(lastClone, originalSlides[0]);
 
-    let slideIndex = 1; // Начинаем с реального первого слайда
+    let slideIndex = 1;
     let isTransitioning = false;
 
     track.style.transition = 'none';
