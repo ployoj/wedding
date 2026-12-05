@@ -83,15 +83,30 @@
     width: 100dvw; height: 100dvh; background-color: var(--black);
     z-index: 9999; cursor: pointer; 
     opacity: 1;
-    transition: opacity 2.5s ease-in-out;
+    will-change: opacity;
   }
-  .video-overlay.fading { opacity: 0; pointer-events: none; }
+  .video-overlay.fading {
+    pointer-events: none;
+    animation: fadeOutOverlay 2.2s ease-in-out forwards;
+  }
   .video-overlay video {
     width: 100%; height: 100%; object-fit: cover; pointer-events: none;
     opacity: 0; transition: opacity 0.6s ease;
+    will-change: opacity;
   }
   .video-overlay video.ready {
     opacity: 1;
+  }
+  .video-overlay.fading video {
+    animation: fadeOutVideo 2.2s ease-in-out forwards;
+  }
+  @keyframes fadeOutOverlay {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes fadeOutVideo {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
   }
 
   /* Подсказка с пальцем ближе к печати в центре конверта и с более ярким контуром */
@@ -919,7 +934,7 @@
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => {
       videoOverlay.style.display = 'none';
-    }, 2500);
+    }, 2250);
   }
 
   function startExperience() {
@@ -940,7 +955,6 @@
       if (playPromise !== undefined) {
         playPromise.then(() => {
           setTimeout(() => { heroSection.classList.add('hero-active'); }, 1500);
-          // Резерв на случай, если при экономии заряда видео замерзнет и не дойдёт до конца
           fallbackFadeTimer = setTimeout(unlockSite, 6500);
         }).catch(e => {
           console.log("Видео конверта не удалось запустить:", e);
@@ -955,9 +969,13 @@
   }
 
   videoOverlay.addEventListener('click', startExperience);
+  videoOverlay.addEventListener('animationend', function(e) {
+    if (e.target === videoOverlay && e.animationName === 'fadeOutOverlay') {
+      videoOverlay.style.display = 'none';
+    }
+  });
   
   if (video) {
-    // Начинаем плавно растворять конверт за 1.5 сек до конца ролика
     video.addEventListener('timeupdate', function() {
       if (video.duration > 0 && video.currentTime >= video.duration - 1.5) {
         unlockSite();
