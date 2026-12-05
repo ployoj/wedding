@@ -906,10 +906,12 @@
   let isPlaying = false;
   let siteUnlocked = false;
   let hideTimer = null;
+  let fallbackFadeTimer = null;
 
   function unlockSite() {
     if (siteUnlocked) return;
     siteUnlocked = true;
+    clearTimeout(fallbackFadeTimer);
     if (tapHint) tapHint.classList.add('hidden');
     videoOverlay.classList.add('fading');
     document.body.classList.remove('locked');
@@ -938,16 +940,14 @@
       if (playPromise !== undefined) {
         playPromise.then(() => {
           setTimeout(() => { heroSection.classList.add('hero-active'); }, 1500);
-          const maxDurationMs = (video.duration && isFinite(video.duration))
-            ? Math.ceil(video.duration * 1000) + 1200
-            : 12000;
-          hideTimer = setTimeout(unlockSite, maxDurationMs);
+          // Резерв на случай, если при экономии заряда видео замерзнет и не дойдёт до конца
+          fallbackFadeTimer = setTimeout(unlockSite, 6500);
         }).catch(e => {
           console.log("Видео конверта не удалось запустить:", e);
           unlockSite();
         });
       } else {
-        hideTimer = setTimeout(unlockSite, 10000);
+        fallbackFadeTimer = setTimeout(unlockSite, 6000);
       }
     } else {
       unlockSite();
@@ -957,6 +957,12 @@
   videoOverlay.addEventListener('click', startExperience);
   
   if (video) {
+    // Начинаем плавно растворять конверт за 1.5 сек до конца ролика
+    video.addEventListener('timeupdate', function() {
+      if (video.duration > 0 && video.currentTime >= video.duration - 1.5) {
+        unlockSite();
+      }
+    });
     video.addEventListener('ended', function() { unlockSite(); });
     video.addEventListener('error', function() { unlockSite(); });
   }
